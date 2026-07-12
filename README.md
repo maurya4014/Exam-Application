@@ -30,6 +30,4 @@ A full-stack exam management application built with Spring Boot and React.
 2. `npm install`
 3. `npm run dev`
 
-### Default Ports
-- Backend: http://localhost:8080
-- Frontend: http://localhost:5173
+
