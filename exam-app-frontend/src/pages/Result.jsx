@@ -1,6 +1,6 @@
-import { Container, Row, Col, Card } from 'react-bootstrap';
-import { useLocation, useNavigate, useParams } from 'react-router-dom';
+import { useLocation, useNavigate, useParams } from 'react';
 import { useAuth } from '../context/AuthContext';
+import { Award, CheckCircle2, XCircle, ArrowLeft, Trophy, BarChart3 } from 'lucide-react';
 
 function Result() {
   const location = useLocation();
@@ -11,74 +11,105 @@ function Result() {
 
   if (!result) {
     return (
-      <Container className="mt-5 text-center">
-        <p>No result data available for attempt #{attemptId}.</p>
-        <button className="btn btn-primary" onClick={() => navigate(role === 'ADMIN' ? '/admin' : '/student')}>
-          Back to Dashboard
-        </button>
-      </Container>
-    );
-  }
-
-  const { score, totalMarks, status } = result;
-  const percentage = totalMarks > 0 ? Math.round((score / totalMarks) * 100) : 0;
-  const passed = percentage >= 40;
-
-  const radius = 80;
-  const circumference = 2 * Math.PI * radius;
-  const offset = circumference - (percentage / 100) * circumference;
-
-  return (
-    <Container className="mt-5 d-flex justify-content-center">
-      <Card className="shadow-sm border-0 p-4" style={{ borderRadius: '24px', maxWidth: '480px', width: '100%' }}>
-        <Card.Body className="text-center">
-          <h4 className="mb-1">Exam Result</h4>
-          <p className="text-muted mb-4">Status: {status}</p>
-
-          <svg width="200" height="200" viewBox="0 0 200 200">
-            <circle cx="100" cy="100" r={radius} fill="none" stroke="#e9ecef" strokeWidth="16" />
-            <circle
-              cx="100" cy="100" r={radius} fill="none"
-              stroke={passed ? '#28a745' : '#dc3545'}
-              strokeWidth="16"
-              strokeDasharray={circumference}
-              strokeDashoffset={offset}
-              strokeLinecap="round"
-              transform="rotate(-90 100 100)"
-            />
-            <text x="100" y="95" textAnchor="middle" fontSize="32" fontWeight="700" fill="#212529">
-              {percentage}%
-            </text>
-            <text x="100" y="120" textAnchor="middle" fontSize="14" fill="#6c757d">
-              {passed ? 'Passed' : 'Failed'}
-            </text>
-          </svg>
-
-          <Row className="mt-4 g-3">
-            <Col xs={6}>
-              <Card className="bg-light border-0 p-3" style={{ borderRadius: '14px' }}>
-                <div className="text-muted small">Score</div>
-                <div className="fs-4 fw-bold">{score}</div>
-              </Card>
-            </Col>
-            <Col xs={6}>
-              <Card className="bg-light border-0 p-3" style={{ borderRadius: '14px' }}>
-                <div className="text-muted small">Total Marks</div>
-                <div className="fs-4 fw-bold">{totalMarks}</div>
-              </Card>
-            </Col>
-          </Row>
-
+      <div className="min-h-screen bg-[#0b0f19] flex items-center justify-center p-4 text-slate-100">
+        <div className="glass-card p-8 rounded-3xl border border-slate-800 text-center max-w-md">
+          <p className="text-slate-400 mb-6">No result data available for attempt #{attemptId}.</p>
           <button
-            className="btn btn-primary w-100 mt-4"
-            style={{ borderRadius: '999px' }}
-            onClick={() => navigate('/student')}
+            onClick={() => navigate(role === 'ADMIN' ? '/admin' : '/student')}
+            className="w-full py-2.5 px-4 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-500 cursor-pointer"
           >
             Back to Dashboard
           </button>
-        </Card.Body>
-      </Card>
-    </Container>
+        </div>
+      </div>
+    );
+  }
+
+  const { score = 0, totalMarks = 0, status } = result;
+  const percentage = totalMarks > 0 ? Math.round((score / totalMarks) * 100) : 0;
+  const passed = percentage >= 40;
+
+  const radius = 70;
+  const circumference = 2 * Math.PI * radius;
+  const strokeDashoffset = circumference - (percentage / 100) * circumference;
+
+  return (
+    <div className="min-h-screen bg-[#0b0f19] text-slate-100 flex items-center justify-center p-4 sm:p-6 lg:p-8 relative overflow-hidden">
+      {/* Ambient background glow */}
+      <div
+        className={`absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 rounded-full blur-3xl pointer-events-none ${
+          passed ? 'bg-emerald-600/15' : 'bg-red-600/15'
+        }`}
+      ></div>
+
+      <div className="w-full max-w-md glass-card p-8 rounded-3xl border border-slate-800 shadow-2xl relative text-center">
+        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-900 border border-slate-800 text-slate-400 text-xs font-mono mb-6">
+          <Trophy className="w-3.5 h-3.5 text-amber-400" /> Attempt #{attemptId} Scorecard
+        </div>
+
+        <h2 className="text-2xl font-bold text-white mb-1">Assessment Evaluation</h2>
+        <p className="text-xs text-slate-400 mb-8">Official graded results from exam server</p>
+
+        {/* Circular Progress Gauge */}
+        <div className="relative w-48 h-48 mx-auto flex items-center justify-center mb-8">
+          <svg className="w-full h-full transform -rotate-90" viewBox="0 0 160 160">
+            <circle
+              cx="80"
+              cy="80"
+              r={radius}
+              className="stroke-slate-800"
+              strokeWidth="12"
+              fill="transparent"
+            />
+            <circle
+              cx="80"
+              cy="80"
+              r={radius}
+              className={`transition-all duration-1000 ease-out ${
+                passed ? 'stroke-emerald-400' : 'stroke-red-400'
+              }`}
+              strokeWidth="12"
+              strokeDasharray={circumference}
+              strokeDashoffset={strokeDashoffset}
+              strokeLinecap="round"
+              fill="transparent"
+            />
+          </svg>
+          <div className="absolute inset-0 flex flex-col items-center justify-center">
+            <span className="text-4xl font-extrabold text-white tracking-tight">{percentage}%</span>
+            <span
+              className={`mt-1 text-xs font-semibold px-2.5 py-0.5 rounded-full ${
+                passed
+                  ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
+                  : 'bg-red-500/10 text-red-400 border border-red-500/20'
+              }`}
+            >
+              {passed ? 'PASSED' : 'FAILED'}
+            </span>
+          </div>
+        </div>
+
+        {/* Breakdown Metric Grid */}
+        <div className="grid grid-cols-2 gap-4 mb-8">
+          <div className="p-4 rounded-2xl bg-slate-900/60 border border-slate-800">
+            <p className="text-xs text-slate-400 font-medium">Your Score</p>
+            <p className="text-2xl font-bold text-emerald-400 mt-1">{score}</p>
+          </div>
+          <div className="p-4 rounded-2xl bg-slate-900/60 border border-slate-800">
+            <p className="text-xs text-slate-400 font-medium">Maximum Marks</p>
+            <p className="text-2xl font-bold text-slate-200 mt-1">{totalMarks}</p>
+          </div>
+        </div>
+
+        <button
+          onClick={() => navigate(role === 'ADMIN' ? '/admin' : '/student')}
+          className="w-full py-3 px-4 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-500 shadow-lg shadow-indigo-600/30 transition-all flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          <span>Return to Dashboard</span>
+        </button>
+      </div>
+    </div>
   );
 }
 
