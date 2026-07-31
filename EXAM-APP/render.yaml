@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: exam-app-backend
+    runtime: docker
+    dockerfilePath: EXAM-APP/Dockerfile
+    context: EXAM-APP
+    envVars:
+      - key: DB_URL
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ALLOWED_ORIGIN
+        sync: false
