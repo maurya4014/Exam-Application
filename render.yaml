@@ -2,8 +2,8 @@ services:
   - type: web
     name: exam-app-backend
     runtime: docker
-    dockerfilePath: EXAM-APP/Dockerfile
-    context: EXAM-APP
+    dockerfilePath: ./EXAM-APP/Dockerfile
+    dockerContext: ./EXAM-APP
     envVars:
       - key: DB_URL
         sync: false
